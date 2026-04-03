@@ -1,6 +1,6 @@
-# AI Dev Tasks
+# Agentic Development Bootstrapper
 
-AI Dev Tasks is a prompt pack for bootstrapping structured AI-assisted project planning and implementation workflows. It started as a PRD-plus-task-list helper, and now also supports full project bootstrap work: planning documents, repository instructions, task systems, README generation, and agent skills.
+Agentic Development Bootstrapper is a prompt pack for bootstrapping structured AI-assisted project planning and implementation workflows. It started as a PRD-plus-task-list helper, and now also supports full project bootstrap work: planning documents, repository instructions, task systems, README generation, and agent skills.
 
 It also supports feature bootstrap in existing repositories, including feature-scoped planning and task files plus safe update-in-place behavior for existing docs.
 
@@ -130,7 +130,7 @@ Use these prompts to create the repository workflow scaffold:
 - `prompts/create-project-primer-skill.md`: generate a reusable project-primer skill
 - `prompts/create-bootstrap-build-skill.md`: generate a reusable bootstrap/build-system skill
 
-## Usage
+## Using this prompt pack in a project
 
 You can keep this prompt pack inside another project in a few different ways. A good default location is:
 
@@ -144,51 +144,51 @@ This location is only a suggestion. You can store the prompt pack somewhere else
 
 Regardless of where you store the pack, generated planning and repository files should still be written relative to the parent project root.
 
-## Option 1: Use Git Subtree
+### Option 1: Use Git Subtree
 
 Use a subtree if you want the prompt pack committed directly into your repository while still preserving a path to pull future upstream updates.
 
-### Add It To a New Project
+#### Add It To a New Project
 
 From the root of your project:
 
 ```bash
-git remote add ai-dev-tasks <ai-dev-tasks-repo-url>
-git fetch ai-dev-tasks
-git subtree add --prefix=.agents/bootstrap ai-dev-tasks main --squash
-git commit -m "setup(prompts): add ai-dev-tasks via subtree"
+git remote add ai-agent-bootstrap <ai-agent-bootstrap-repo-url>
+git fetch ai-agent-bootstrap
+git subtree add --prefix=.agents/bootstrap ai-agent-bootstrap main --squash
+git commit -m "setup(prompts): add ai-agent-bootstrap via subtree"
 ```
 
-Replace `<ai-dev-tasks-repo-url>` with the repository URL and replace `main` if the upstream default branch is different.
+Replace `<ai-agent-bootstrap-repo-url>` with the repository URL and replace `main` if the upstream default branch is different.
 
-### Update It Later
+#### Update It Later
 
 From the root of your project:
 
 ```bash
-git fetch ai-dev-tasks
-git subtree pull --prefix=.agents/bootstrap ai-dev-tasks main --squash
-git commit -m "update(prompts): refresh ai-dev-tasks subtree"
+git fetch ai-agent-bootstrap
+git subtree pull --prefix=.agents/bootstrap ai-agent-bootstrap main --squash
+git commit -m "update(prompts): refresh ai-agent-bootstrap subtree"
 ```
 
-### When To Use Subtree
+#### When To Use Subtree
 
 - Use subtree if you want the files to live directly in your repo.
 - Use subtree if you want contributors to get the prompt pack without managing submodules.
 - Use subtree if you may customise the files per project but still want a path to upstream updates.
 
-## Option 2: Use `curl` To Download a Snapshot
+### Option 2: Use `curl` To Download a Snapshot
 
 Use this when you want a simple copy of the prompt pack with no Git linkage back to the source repository.
 
-### Download a Snapshot Into Your Project
+#### Download a Snapshot Into Your Project
 
 From the root of your project:
 
 ```bash
 mkdir -p .agents/bootstrap
-curl -L <ai-dev-tasks-archive-url> -o ai-dev-tasks.zip
-tar -xf ai-dev-tasks.zip --strip-components=1 -C .agents/bootstrap
+curl -L <ai-agent-bootstrap-archive-url> -o ai-agent-bootstrap.zip
+tar -xf ai-agent-bootstrap.zip --strip-components=1 -C .agents/bootstrap
 ```
 
 If the archive is a `.zip` file on your platform, use an unzip tool instead of `tar`.
@@ -197,36 +197,36 @@ Example on PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force .agents/bootstrap
-curl.exe -L <ai-dev-tasks-archive-url> -o ai-dev-tasks.zip
-Expand-Archive ai-dev-tasks.zip -DestinationPath .agents/bootstrap-temp -Force
+curl.exe -L <ai-agent-bootstrap-archive-url> -o ai-agent-bootstrap.zip
+Expand-Archive ai-agent-bootstrap.zip -DestinationPath .agents/bootstrap-temp -Force
 Move-Item .agents/bootstrap-temp\* .agents/bootstrap
 Remove-Item .agents/bootstrap-temp -Recurse -Force
 ```
 
-### Update It Later
+#### Update It Later
 
 Repeat the download process and replace the contents of `.agents/bootstrap/`.
 
-### When To Use `curl`
+#### When To Use `curl`
 
 - Use this if you want the simplest possible setup.
 - Use this if you do not want any Git relationship to the prompt-pack repository.
 - Use this if you expect to customise the prompt files heavily inside each project.
 
-## Option 3: Use Git Submodule
+### Option 3: Use Git Submodule
 
 Use a submodule if you want to reuse one central prompt-pack repository across many projects while keeping it versioned independently.
 
-### Add It To a New Project As a Submodule
+#### Add It To a New Project As a Submodule
 
 From the root of your new project:
 
 ```bash
-git submodule add <ai-dev-tasks-repo-url> .agents/bootstrap
-git commit -m "setup(prompts): add ai-dev-tasks submodule"
+git submodule add <ai-agent-bootstrap-repo-url> .agents/bootstrap
+git commit -m "setup(prompts): add ai-agent-bootstrap submodule"
 ```
 
-Replace `<ai-dev-tasks-repo-url>` with the URL of this repository or your fork.
+Replace `<ai-agent-bootstrap-repo-url>` with the URL of this repository or your fork.
 
 This gives you a structure like:
 
@@ -242,7 +242,7 @@ your-project/
 
 ### Clone a Project That Already Uses It
 
-If your main project already includes `ai-dev-tasks` as a submodule, clone and initialise it with:
+If your main project already includes `ai-agent-bootstrap` as a submodule, clone and initialise it with:
 
 ```bash
 git clone --recurse-submodules <your-project-repo-url>
@@ -254,7 +254,7 @@ If you already cloned the main project without submodules:
 git submodule update --init --recursive
 ```
 
-### Update the Prompt Pack Later
+#### Update the Prompt Pack Later
 
 From the parent project root:
 
@@ -266,14 +266,14 @@ git pull
 cd ..
 cd ..
 git add .agents/bootstrap
-git commit -m "update(prompts): refresh ai-dev-tasks submodule"
+git commit -m "update(prompts): refresh ai-agent-bootstrap submodule"
 ```
 
 This records the new submodule commit in the parent project.
 
 ### Use It From Your AI Tool
 
-Once the submodule is present in your project, point your AI tool at files inside `ai-dev-tasks/`, for example:
+Once the submodule is present in your project, point your AI tool at files inside `.agents/bootstrap/`, for example:
 
 ```text
 Use @.agents/bootstrap/bootstrap-project.md
@@ -284,13 +284,13 @@ The generated planning, task, and repository files should still be written to th
 
 The same rule applies when using subtree or a downloaded snapshot.
 
-### When To Use Submodules
+#### When To Use Submodules
 
 - Use a submodule if you want one central prompt pack that can be updated across multiple repositories.
 - Use a submodule if you want each parent project to pin a specific prompt-pack revision.
 - Use a submodule if you are comfortable with the extra Git workflow around initialising and updating submodules.
 
-## Choosing Between the Three Options
+### Choosing Between the Three Options
 
 - Use **git subtree** if you want the files committed directly into the repo with easier contributor onboarding.
 - Use **curl download** if you want a one-time copy with no Git coupling.

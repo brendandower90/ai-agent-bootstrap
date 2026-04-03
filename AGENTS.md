@@ -1,5 +1,5 @@
 
-# AI Dev Tasks Agent Rules
+# Agentic Development Bootstrapper Agent Rules
 
 ## Purpose
 
