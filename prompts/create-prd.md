@@ -2,13 +2,15 @@
 
 ## Goal
 
-Guide an AI assistant in creating a clear, actionable PRD for a new project or major workstream. The PRD should act as the product contract for the repository and be detailed enough for a junior developer to understand what should and should not be built.
+Guide an AI assistant in creating a clear, actionable PRD for a new project, major workstream, or a new feature in an existing repository. The PRD should act as the product contract for the relevant scope and be detailed enough for a junior developer to understand what should and should not be built.
 
 ## Output
 
 - **Format:** Markdown (`.md`)
 - **Default Location:** `plans/` in the parent repository root
 - **Default Filename:** `prd.md`
+- **Feature Mode Default Location:** `plans/features/<feature-slug>/`
+- **Feature Mode Default Filename:** `prd.md`
 
 If this prompt pack is being used from a folder such as `.agents/bootstrap/`, that folder is only the prompt-pack location.
 Create `plans/prd.md` in the parent project repository, not inside `.agents/bootstrap/`.
@@ -18,9 +20,20 @@ If the user explicitly wants a feature-specific PRD instead of a project-level P
 ## Process
 
 1. **Receive Initial Prompt:** The user provides a project brief, feature request, or problem statement.
-2. **Ask Clarifying Questions:** Ask only the most essential questions needed to define the project contract. Limit questions to 4 to 8 critical gaps.
-3. **Generate the PRD:** Use the user's answers to produce a clear project contract using the structure below.
-4. **Save the PRD:** Save the generated document as `plans/prd.md` in the parent repository root by default.
+2. **Determine Scope Mode:** Decide whether this is project-level PRD work or feature-level PRD work in an existing repository.
+3. **Read Existing Contract Files:** Read existing `plans/prd.md` and any relevant `plans/features/*/prd.md` files if present.
+4. **Ask Clarifying Questions:** Ask only the most essential questions needed to define the project contract. Limit questions to 4 to 8 critical gaps.
+5. **Generate the PRD:** Use the user's answers to produce a clear project contract using the structure below.
+6. **Save the PRD:**
+	- project mode default: `plans/prd.md`
+	- feature mode default: `plans/features/<feature-slug>/prd.md`
+
+## Existing-File Handling Rules
+
+1. If the target PRD file already exists, update relevant sections in place rather than fully replacing content.
+2. Preserve valid existing decisions unless the user asks to revise them.
+3. If the existing PRD conflicts with the new brief, add an explicit conflict note and propose the updated contract language.
+4. Only fully replace an existing PRD when the user explicitly requests replacement.
 
 ## Clarifying Questions (Guidelines)
 

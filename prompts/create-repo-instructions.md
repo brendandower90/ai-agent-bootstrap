@@ -48,10 +48,18 @@ This section should sit directly below the main `# ...` title of the generated `
 ## Process
 
 1. Ask for any repo-specific working rules that should always apply.
-2. If none are supplied, generate a sensible default set.
-3. Include the main title first, then the `## Important` section with the required text.
-4. Keep the rules concise and operational.
-5. Save the result as `AGENTS.md` at the parent repository root.
+2. Read existing `AGENTS.md` if it already exists.
+3. If none are supplied, generate a sensible default set.
+4. Include the main title first, then the `## Important` section with the required text.
+5. Keep the rules concise and operational.
+6. Save the result as `AGENTS.md` at the parent repository root.
+
+## Existing-File Handling Rules
+
+1. If `AGENTS.md` already exists, update it in place instead of replacing the full file.
+2. Preserve repository-specific rules and conventions unless the user explicitly asks to remove or replace them.
+3. Insert the required `## Important` section near the top if it is missing, without deleting unrelated sections.
+4. Only replace the full file when the user explicitly requests full replacement.
 
 ## Default Topics To Include
 

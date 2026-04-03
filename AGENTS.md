@@ -29,15 +29,17 @@ When using these prompts inside another repository:
 ## Expected Workflow
 
 1. Start with `bootstrap-project.md` when the user wants a new project scaffold or early planning workflow.
-2. Ask only the critical clarifying questions needed to lock scope, platform, delivery order, and planning depth.
-3. Propose the planning set, task structure, and workflow files before generating them.
-4. Generate planning documents before generating tasks.
-5. Generate `AGENTS.md`, README, and skills after the planning and task structure are clear.
-6. Stop after the bootstrap scaffold unless the user explicitly asks to continue into implementation.
+2. Start with `bootstrap-feature.md` when the user wants to add a feature workflow inside an existing repository.
+3. Ask only the critical clarifying questions needed to lock scope, platform, delivery order, and planning depth.
+4. Propose the planning set, task structure, and workflow files before generating them.
+5. Generate planning documents before generating tasks.
+6. Generate `AGENTS.md`, README, and skills after the planning and task structure are clear.
+7. Stop after the bootstrap scaffold unless the user explicitly asks to continue into implementation.
 
 ## File Intent
 
 - `bootstrap-project.md`: entry point for the full bootstrap flow
+- `bootstrap-feature.md`: entry point for feature bootstrap in existing repositories
 - `prompts/create-prd.md`: generate or refine `plans/prd.md`
 - `prompts/create-planning-set.md`: generate the rest of `plans/`
 - `prompts/generate-tasks.md`: create `tasks/tasks-master.md` plus supporting task files

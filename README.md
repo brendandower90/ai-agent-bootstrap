@@ -2,6 +2,8 @@
 
 AI Dev Tasks is a prompt pack for bootstrapping structured AI-assisted project planning and implementation workflows. It started as a PRD-plus-task-list helper, and now also supports full project bootstrap work: planning documents, repository instructions, task systems, README generation, and agent skills.
 
+It also supports feature bootstrap in existing repositories, including feature-scoped planning and task files plus safe update-in-place behavior for existing docs.
+
 This repository builds on earlier prompt-pack work from SnarkTank. The current pack has been reworked substantially, but it originated from the SnarkTank `ai-dev-tasks` project: https://github.com/snarktank/ai-dev-tasks
 
 ## What This Repository Is For
@@ -13,6 +15,7 @@ Use these markdown prompt files when you want an AI coding assistant to help you
 3. create repository-specific workflow guidance such as `AGENTS.md`
 4. create reusable agent skills for future sessions
 5. keep humans and agents aligned on scope, structure, and next steps
+6. bootstrap a new feature workflow inside an existing codebase without overwriting existing repository docs
 
 The prompts are deliberately editor-agnostic. They can be used from IDE chat tools, terminal agents, or other AI coding workflows.
 
@@ -24,13 +27,19 @@ If you keep this prompt pack in a folder such as `.agents/bootstrap/`, that fold
 
 That means files such as `plans/prd.md`, `tasks/tasks-master.md`, `AGENTS.md`, and `README.md` should be created in the parent project repository, while prompt-pack assets remain under whatever folder you chose for this pack.
 
+For feature bootstrap in an existing repository, prefer feature-scoped files under paths such as `plans/features/<feature-slug>/` and `tasks/features/<feature-slug>/`.
+
 Example:
 - prompt pack location: `.agents/bootstrap/bootstrap-project.md`
 - generated project files: `plans/prd.md`, `tasks/tasks-master.md`, `AGENTS.md`, and `README.md` at the parent project root
 
 ## Recommended Workflow
 
-### 1. Bootstrap the Project Workflow
+Use one of two entry points:
+- `bootstrap-project.md` for new repository bootstrap
+- `bootstrap-feature.md` for feature bootstrap in an existing repository
+
+### 1A. Bootstrap a New Project Workflow
 
 Start with the entry-point prompt:
 
@@ -41,6 +50,24 @@ Reference these files if helpful: [optional file references]
 ```
 
 This should drive the initial clarification phase and propose the planning/task/agent-workflow scaffold before documents are created.
+
+### 1B. Bootstrap a Feature in an Existing Project
+
+Use this entry-point prompt:
+
+```text
+Use @bootstrap-feature.md
+I want to add [feature-name] to this existing project.
+Reference these files if helpful: [optional file references]
+```
+
+In this mode, if root `AGENTS.md` is missing, the workflow should propose generating it before `Go` and generate it by default unless you explicitly opt out.
+
+For reliable behavior in existing repositories, include this line in your initial prompt:
+
+```text
+Use existing-project feature-bootstrap mode and avoid replacing existing docs unless needed.
+```
 
 ### 2. Generate the PRD
 
@@ -93,8 +120,8 @@ Use these prompts to create the repository workflow scaffold:
 - `@prompts/create-bootstrap-build-skill.md` for `.agents/skills/bootstrap-build-system/SKILL.md`
 
 ## Files in This Repository
-before 
 - `bootstrap-project.md`: entry-point prompt for turning a project brief into a planning/task/agent bootstrap workflow
+- `bootstrap-feature.md`: entry-point prompt for adding a new feature workflow inside an existing repository
 - `prompts/create-prd.md`: create a project-level PRD and product contract
 - `prompts/create-planning-set.md`: generate the supporting planning documents under `plans/`
 - `prompts/generate-tasks.md`: generate a master roadmap, workstream context files, and detailed subtask files
@@ -305,6 +332,7 @@ The exact source and build layout should still be driven by the project brief an
 - Confirm the high-level plan before generating the detailed task system.
 - Keep the planning documents, task system, README, and `AGENTS.md` aligned.
 - Regenerate or revise the prompts if your workflow conventions change.
+- In existing repositories, prefer additive updates and feature-scoped files over rewriting root docs.
 
 ## Contributing
 

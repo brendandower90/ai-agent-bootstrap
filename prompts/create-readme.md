@@ -2,7 +2,7 @@
 
 ## Goal
 
-Guide an AI assistant in creating a concise `README.md` for a newly bootstrapped project so humans can understand the project direction, planning documents, task system, and contributor workflow.
+Guide an AI assistant in creating or updating a concise `README.md` for a newly bootstrapped project or for feature bootstrap in an existing project so humans can understand the project direction, planning documents, task system, and contributor workflow.
 
 ## Output
 
@@ -30,10 +30,18 @@ Create `README.md` at the parent project repository root, not inside `.agents/bo
 
 ## Process
 
-1. Read `plans/`, `tasks/`, and `AGENTS.md` if they exist.
-2. Summarise the project in a way that is useful to a human contributor.
+1. Read `README.md` and `README.txt` if they exist, plus `plans/`, `tasks/`, and `AGENTS.md` when present.
+2. Summarise the project or feature scope in a way that is useful to a human contributor.
 3. Keep the README high signal and easy to scan.
 4. Save the file as `README.md` at the parent repository root.
+
+## Existing-File Handling Rules
+
+1. If `README.md` already exists, update relevant sections in place rather than replacing the full file.
+2. Preserve accurate project-specific content and contribution guidance unless the user explicitly asks for replacement.
+3. If both `README.md` and `README.txt` exist, treat `README.md` as canonical unless the user says otherwise.
+4. If only `README.txt` exists, ask whether to keep it canonical or create `README.md` as the new canonical README.
+5. Only replace the full README content when the user explicitly requests replacement.
 
 ## Quality Rules
 
@@ -42,3 +50,4 @@ Create `README.md` at the parent project repository root, not inside `.agents/bo
 3. Explain where the source-of-truth files live.
 4. Keep repo-specific workflow guidance simplified for humans.
 5. Distinguish tracked repository structure from generated/local directories when needed.
+6. In existing repositories, make additive changes and avoid removing unrelated documentation context.

@@ -11,6 +11,7 @@ Guide an AI assistant in turning a project PRD or planning set into a navigable 
 - **Required File:** `tasks-master.md`
 - **Optional Context Files:** `tasks-<n>-<workstream>.md`
 - **Detailed Breakdown Files:** `subtasks/task-<n>.<m>-<detail>.md`
+- **Feature Mode Location:** `tasks/features/<feature-slug>/` in the parent repository root
 
 Every generated task list must use Markdown checkboxes (`- [ ]` and `- [x]`) so progress is checkable in editors and repository views.
 
@@ -20,15 +21,26 @@ Create the task files under the parent project's `tasks/` directory, not inside 
 ## Process
 
 1. **Receive Requirements:** The user provides a PRD, planning documents, or a project brief.
-2. **Analyse Scope:** Identify the major delivery phases, workstreams, and deferred areas.
-3. **Phase 1: Generate Parent Tasks:** Propose the top-level roadmap first. Use numbered parent tasks such as `0.0`, `1.0`, `2.0`, etc. Include workstream context filenames when appropriate, but do not generate all subtasks yet.
-4. **Wait for Confirmation:** Pause and wait for the user to reply with `Go`.
-5. **Phase 2: Generate Task Files:** Once the user confirms, create the full task system:
+2. **Determine Scope Mode:** Decide whether the task system is project-level or feature-level for an existing repository.
+3. **Read Existing Task Files:** Read existing `tasks/tasks-master.md`, workstream files, and relevant `tasks/features/*` files when present.
+4. **Analyse Scope:** Identify the major delivery phases, workstreams, and deferred areas.
+5. **Phase 1: Generate Parent Tasks:** Propose the top-level roadmap first. Use numbered parent tasks such as `0.0`, `1.0`, `2.0`, etc. Include workstream context filenames when appropriate, but do not generate all subtasks yet.
+6. **Wait for Confirmation:** Pause and wait for the user to reply with `Go`.
+7. **Phase 2: Generate Task Files:** Once the user confirms, create the full task system:
    - `tasks/tasks-master.md`
    - any numbered workstream context files needed
    - `tasks/subtasks/` files for detailed numbered breakdowns
-6. **Link Everything Clearly:** Ensure the master roadmap points to the context files and detailed subtask files.
-7. **Save the Files:** Save everything under `tasks/` in the parent repository root.
+  - in feature mode, prefer `tasks/features/<feature-slug>/tasks-master.md` and `tasks/features/<feature-slug>/subtasks/`
+8. **Link Everything Clearly:** Ensure the master roadmap points to the context files and detailed subtask files.
+9. **Save the Files:** Save everything under `tasks/` in the parent repository root.
+
+## Existing-File Handling Rules
+
+1. If target task files already exist, update them in place rather than replacing them entirely.
+2. Preserve completed checkbox states (`- [x]`) unless the user explicitly requests a reset.
+3. In existing repositories, prefer feature-scoped task files under `tasks/features/<feature-slug>/` for feature-only work.
+4. If a root `tasks/tasks-master.md` already exists, add links to feature task files instead of replacing unrelated roadmap content.
+5. Only perform full replacement when the user explicitly requests replacement.
 
 ## Task-System Rules
 
@@ -40,6 +52,13 @@ Create the task files under the parent project's `tasks/` directory, not inside 
 6. Detailed numbered execution work should live in `tasks/subtasks/`.
 7. Do not force a `Create feature branch` task into the roadmap unless the user explicitly wants branch creation tracked in tasks.
 8. Use the planning documents to separate active scope from deferred work.
+9. In existing repositories, avoid rewriting unrelated workstreams in existing task files.
+10. Parent tasks must use numeric IDs in `N.0` format (for example `1.0`, `2.0`, `3.0`).
+11. Child tasks must use numeric IDs in `N.M` format (for example `1.1`, `1.2`, `2.1`).
+12. Subtasks must use numeric IDs in `N.M.K` format (for example `1.1.1`, `1.1.2`).
+13. Do not use lettered milestone labels (`Milestone A`, `Milestone B`, etc.) as the primary task identifiers.
+14. If milestone headings are used for readability, each checklist item under them must still begin with a numeric task ID.
+15. Every workstream context file and subtask filename must map to the numeric task IDs used in `tasks-master.md`.
 
 ## Phase 1 Output Format
 
@@ -121,3 +140,4 @@ I have generated the high-level roadmap and proposed task structure. Ready to ge
 3. Put detail where it belongs: high level in `tasks-master.md`, local context in workstream files, execution detail in `tasks/subtasks/`.
 4. Ensure every generated task list is checkable via Markdown checkboxes.
 5. Ensure `tasks-master.md` includes explicit instruction text telling users to check tasks off as they complete them.
+6. Validate that IDs in `tasks-master.md`, `tasks-<n>-<workstream>.md`, and `subtasks/task-<n>.<m>-<detail>.md` are numerically consistent before finalizing output.
