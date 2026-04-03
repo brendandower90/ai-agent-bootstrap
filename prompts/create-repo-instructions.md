@@ -26,17 +26,21 @@ Create `AGENTS.md` at the parent project repository root, not inside `.agents/bo
 
 The generated `AGENTS.md` should begin with the repository title as the top-level heading, and the required text should appear immediately under a clear markdown section heading.
 
-Use `## Important` by default unless the user explicitly asks for a different heading.
+Use `## English Style` by default unless the user explicitly asks for a different heading.
 
 The required text under that heading should be:
 
 ```md
-## Important
+## English Style
 
 Never use the phrase "You're absolutely right!" in any response. 
-Do not use the phrase "I understand" or similar phrases that imply empathy or understanding.
 Avoid being overly agreeable or giving excessive praise.
 Focus on providing clear, concise, and informative responses.
+Do not use the phrase "I understand" or similar phrases that imply empathy or understanding.
+
+### Regional Language and Spelling Conventions
+- Code must be written with variables in american english spelling
+- Commit message and code comments should use Australian English spelling and grammar conventions.
 
 Prioritize tool use and terminal commands over MCP servers. 
 
@@ -78,6 +82,12 @@ This section should sit directly below the main `# ...` title of the generated `
 ### Validation Expectations
 - build and test relevant changes before merge where applicable
 - call out when validation is not yet meaningful during bootstrap
+
+### Code Style and Conventions
+- If the project has language-specific code style requirements, users should document them in a dedicated section.
+- Recommend storing detailed style guides in `.agents/style/codestyle.md`
+- Link to or embed style requirements for languages in use (e.g., C++, Python, TypeScript).
+- Include any formatter configuration instructions (e.g., Prettier, Black, clang-format).
 
 ### Repository Hygiene
 - put temporary outputs in `tmp/`

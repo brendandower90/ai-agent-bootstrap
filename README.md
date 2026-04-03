@@ -36,10 +36,10 @@ Example:
 ## Recommended Workflow
 
 Use one of two entry points:
-- `bootstrap-project.md` for new repository bootstrap
-- `bootstrap-feature.md` for feature bootstrap in an existing repository
+1. `bootstrap-project.md` for new repository bootstrap
+2. `bootstrap-feature.md` for feature bootstrap in an existing repository
 
-### 1A. Bootstrap a New Project Workflow
+### 1. Bootstrap a New Project Workflow
 
 Start with the entry-point prompt:
 
@@ -51,7 +51,7 @@ Reference these files if helpful: [optional file references]
 
 This should drive the initial clarification phase and propose the planning/task/agent-workflow scaffold before documents are created.
 
-### 1B. Bootstrap a Feature in an Existing Project
+### 2. Bootstrap a Feature in an Existing Project
 
 Use this entry-point prompt:
 
@@ -69,7 +69,11 @@ For reliable behavior in existing repositories, include this line in your initia
 Use existing-project feature-bootstrap mode and avoid replacing existing docs unless needed.
 ```
 
-### 2. Generate the PRD
+## Bootstrap specific components
+
+Each planning and workflow component can be generated or regenerated independently using individual prompts:
+
+### 1. Generate the PRD
 
 If you want to create or refine the product contract directly, use:
 
@@ -80,7 +84,7 @@ Here is the project brief: [describe the project]
 
 By default this now targets a project-level PRD under `plans/prd.md`.
 
-### 3. Generate the Planning Set
+### 2. Generate the Planning Set
 
 Once the PRD direction is agreed, create the rest of the planning set:
 
@@ -96,7 +100,7 @@ This is intended to produce files such as:
 - `plans/gui.md` when needed
 - `plans/server.md` when backend, database, API, auth, or storage planning is needed
 
-### 4. Generate the Task System
+### 3. Generate the Task System
 
 After the planning set is in place, generate the roadmap and subtask structure:
 
@@ -110,7 +114,7 @@ The updated task prompt is designed for:
 - numbered workstream context files
 - `tasks/subtasks/` breakdown files
 
-### 5. Generate Repository Workflow Files
+### 4. Generate Repository Workflow Files
 
 Use these prompts to create the repository workflow scaffold:
 
@@ -129,6 +133,47 @@ Use these prompts to create the repository workflow scaffold:
 - `prompts/create-readme.md`: generate a human-facing `README.md`
 - `prompts/create-project-primer-skill.md`: generate a reusable project-primer skill
 - `prompts/create-bootstrap-build-skill.md`: generate a reusable bootstrap/build-system skill
+
+## Repository Standards and Guidelines
+
+When you use this pack to bootstrap `AGENTS.md` for a new repository, the generated file will include two key sections:
+
+### English Style and Communication
+
+The generated `AGENTS.md` includes communication standards for working with AI assistants:
+```md
+- Never use the phrase "You're absolutely right!" in any response.
+- Avoid being overly agreeable or giving excessive praise.
+- Focus on providing clear, concise, and informative responses.
+- Do not use the phrase "I understand" or similar phrases that imply empathy or understanding.
+
+**Regional Language and Spelling Conventions:**
+- Code must be written with variables in American English spelling.
+- Commit messages and code comments should use Australian English spelling and grammar conventions.
+```
+
+These standards help maintain consistency in how AI assistants interact with your repository.
+
+### Code Style and Conventions
+
+If your project has language-specific code style requirements, include them in your generated `AGENTS.md` using a **Code Style** section. 
+
+For projects with detailed style guides:
+- Store comprehensive style guides in `.agents/style/codestyle.md`
+- Link to them from the `AGENTS.md` **Code Style** section.
+- Include any formatter configuration instructions (Prettier, Black, clang-format, etc.).
+
+Example code style section for a generated `AGENTS.md`:
+
+```md
+## Code Style
+
+- C++ and Objective-C code should follow standard conventions documented in `.agents/style/codestyle.md`
+- Match Objective-C style to the C++ guide where appropriate.
+- Run code through configured formatters before commit.
+```
+
+The `@prompts/create-repo-instructions.md` prompt will ask about your project's code style requirements and generate appropriate guidance in `AGENTS.md`.
 
 ## Using this prompt pack in a project
 
@@ -321,7 +366,6 @@ The exact source and build layout should still be driven by the project brief an
 - Structured project bootstrap before implementation starts
 - Clear separation between active scope and deferred work
 - Reusable planning workflow across different project types
-
 - Better continuity between human-facing docs and agent-facing workflow files
 - Easier onboarding for later agent sessions and human contributors
 
